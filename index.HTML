@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Padaria do Paulão — Pães Artesanais e Loja Virtual</title>
+  <meta name="description" content="Padaria do Paulão: pães quentinhos, doces caseiros, salgados e encomendas online.">
+  <!-- Importação do arquivo CSS externo -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= CABEÇALHO E NAVEGAÇÃO ================= -->
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <!-- Logotipo e nome da empresa -->
+      <a href="#inicio" class="logo" aria-label="Padaria do Paulão - Início">
+        <span class="logo-icone" aria-hidden="true">🥖</span>
+        <div class="logo-texto">
+          <strong>Padaria do Paulão</strong>
+          <span>Desde 1998</span>
+        </div>
+      </a>
+
+      <!-- Menu de navegação principal -->
+      <nav class="navegacao" id="nav-menu" aria-label="Menu principal">
+        <ul class="nav-lista">
+          <li><a href="#inicio" class="nav-link">Início</a></li>
+          <li><a href="#sobre" class="nav-link">Sobre Nós</a></li>
+          <li><a href="#produtos" class="nav-link">Loja Virtual</a></li>
+          <li><a href="#simulador" class="nav-link">Kit Festa</a></li>
+          <li><a href="#contato" class="nav-link">Contato</a></li>
+        </ul>
+      </nav>
+
+      <!-- Ações do cabeçalho: carrinho e botão de menu mobile -->
+      <div class="cabecalho-acoes">
+        <button type="button" class="btn-carrinho" id="btn-abrir-carrinho" aria-label="Abrir carrinho de compras">
+          <span aria-hidden="true">🛒</span>
+          <span class="btn-carrinho-texto">Carrinho</span>
+          <span class="contador-carrinho" id="contador-carrinho">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="btn-menu-mobile"
+          id="btn-menu-mobile"
+          aria-label="Abrir ou fechar menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= PÁGINA PRINCIPAL (HERO) ================= -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-texto">
+          <span class="selo-destaque">Fornadas quentinhas a cada hora</span>
+          <h1>O sabor da padaria de bairro, agora direto na sua casa.</h1>
+          <p>
+            Na <strong>Padaria do Paulão</strong>, unimos fermentação natural, receitas de família
+            e ingredientes selecionados. Faça seu pedido online e receba tudo fresquinho.
+          </p>
+
+          <div class="hero-botoes">
+            <a href="#produtos" class="btn btn-primario">Ver Cardápio e Comprar</a>
+            <button type="button" class="btn btn-secundario" id="btn-fornada">
+              Ver fornada de agora
+            </button>
+          </div>
+
+          <!-- Mensagem interativa exibida via JavaScript -->
+          <div id="mensagem-fornada" class="aviso-fornada oculto" role="status" aria-live="polite"></div>
+        </div>
+
+        <!-- Ilustração SVG embutida (funciona 100% offline sem arquivos extras) -->
+        <div class="hero-imagem">
+          <img
+            src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 340'><rect width='420' height='340' rx='24' fill='%23F6E7D4'/><circle cx='210' cy='180' r='125' fill='%23EAD2B5'/><ellipse cx='210' cy='252' rx='135' ry='22' fill='%23D6B38C'/><path d='M90 230 C90 130, 330 130, 330 230 C330 250, 310 256, 210 256 C110 256, 90 250, 90 230 Z' fill='%23C97A32' stroke='%237A4214' stroke-width='5'/><path d='M138 168 Q160 198 150 228' fill='none' stroke='%23F7D9A8' stroke-width='9' stroke-linecap='round'/><path d='M202 156 Q220 192 210 228' fill='none' stroke='%23F7D9A8' stroke-width='9' stroke-linecap='round'/><path d='M266 168 Q282 198 272 228' fill='none' stroke='%23F7D9A8' stroke-width='9' stroke-linecap='round'/><path d='M165 110 Q155 85 170 65' fill='none' stroke='%23B86B2B' stroke-width='4' stroke-linecap='round' opacity='0.65'/><path d='M210 100 Q200 72 215 52' fill='none' stroke='%23B86B2B' stroke-width='4' stroke-linecap='round' opacity='0.65'/><path d='M255 110 Q245 85 260 65' fill='none' stroke='%23B86B2B' stroke-width='4' stroke-linecap='round' opacity='0.65'/><text x='210' y='306' text-anchor='middle' font-family='Georgia, serif' font-size='20' font-weight='bold' fill='%235C3110'>Pão Artesanal do Paulão</text></svg>"
+            alt="Ilustração de pão artesanal quentinho saindo do forno na Padaria do Paulão"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEÇÃO 1: SOBRE NÓS ================= -->
+    <section id="sobre" class="secao secao-clara">
+      <div class="container">
+        <div class="cabecalho-secao">
+          <span class="subtitulo-secao">Nossa História</span>
+          <h2>Tradição, carinho e cheirinho de café fresco</h2>
+          <p>
+            Fundada pelo Seu Paulão há mais de 25 anos, nossa padaria começou com um pequeno forno
+            a lenha e o sonho de oferecer o melhor pão francês da vizinhança. Hoje atendemos no
+            balcão e pela nossa loja virtual com a mesma dedicação de sempre.
+          </p>
+        </div>
+
+        <div class="grid-diferenciais">
+          <article class="card-diferencial">
+            <div class="icone-diferencial" aria-hidden="true">🌾</div>
+            <h3>Fermentação Natural</h3>
+            <p>Nossos pães artesanais descansam por até 18 horas, garantindo casca crocante e miolo macio.</p>
+          </article>
+
+          <article class="card-diferencial">
+            <div class="icone-diferencial" aria-hidden="true">🔥</div>
+            <h3>Fornadas Contínuas</h3>
+            <p>Pão francês, pão de queijo e salgados saem quentinhos de hora em hora, das 6h às 20h.</p>
+          </article>
+
+          <article class="card-diferencial">
+            <div class="icone-diferencial" aria-hidden="true">🛵</div>
+            <h3>Entrega Rápida Local</h3>
+            <p>Peça pelo site com frete grátis em compras acima de R$ 50,00 ou retire sem fila no balcão.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEÇÃO 2: LOJA VIRTUAL / CARDÁPIO ================= -->
+    <section id="produtos" class="secao">
+      <div class="container">
+        <div class="cabecalho-secao">
+          <span class="subtitulo-secao">Loja Virtual</span>
+          <h2>Nossos Produtos Fresquinhos</h2>
+          <p>Filtre por categoria, busque seu item favorito e adicione ao carrinho.</p>
+        </div>
+
+        <!-- Barra de filtros e pesquisa -->
+        <div class="controles-loja">
+          <div class="filtros-categoria" id="filtros-categoria" role="group" aria-label="Filtrar produtos por categoria">
+            <button type="button" class="btn-filtro ativo" data-categoria="todos">Todos</button>
+            <button type="button" class="btn-filtro" data-categoria="paes">Pães</button>
+            <button type="button" class="btn-filtro" data-categoria="doces">Doces & Bolos</button>
+            <button type="button" class="btn-filtro" data-categoria="salgados">Salgados</button>
+            <button type="button" class="btn-filtro" data-categoria="cafeteria">Cafeteria</button>
+          </div>
+
+          <div class="campo-busca">
+            <label for="busca-produto" class="sr-only">Buscar produto</label>
+            <input
+              type="search"
+              id="busca-produto"
+              placeholder="Buscar pão, bolo, café..."
+              autocomplete="off"
+            >
+          </div>
+        </div>
+
+        <!-- Grade de produtos preenchida dinamicamente pelo script.js -->
+        <div class="grid-produtos" id="lista-produtos"></div>
+      </div>
+    </section>
+
+    <!-- ================= SEÇÃO 3: SIMULADOR DE KIT FESTA ================= -->
+    <section id="simulador" class="secao secao-destaque">
+      <div class="container">
+        <div class="cabecalho-secao">
+          <span class="subtitulo-secao">Encomendas Sob Medida</span>
+          <h2>Simulador de Kit Festa e Café Corporativo</h2>
+          <p>Informe o número de convidados e descubra a quantidade ideal e o valor estimado.</p>
+        </div>
+
+        <div class="simulador-box">
+          <div class="simulador-controles">
+            <div class="grupo-campo">
+              <label for="input-convidados">Número de pessoas (5 a 200):</label>
+              <input type="number" id="input-convidados" min="5" max="200" value="15">
+            </div>
+
+            <div class="grupo-campo">
+              <label for="select-tipo-kit">Tipo de evento:</label>
+              <select id="select-tipo-kit">
+                <option value="cafe">Café da Manhã (R$ 16,00 / pessoa)</option>
+                <option value="lanche">Lanche da Tarde (R$ 22,00 / pessoa)</option>
+                <option value="festa">Festa Completa com Bolo (R$ 32,00 / pessoa)</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-primario" id="btn-calcular-kit">
+              Calcular Kit Ideal
+            </button>
+          </div>
+
+          <!-- Resultado gerado via JavaScript -->
+          <div class="simulador-resultado" id="resultado-kit" aria-live="polite">
+            <h3>Resumo do seu Kit</h3>
+            <p class="texto-suave">Clique em "Calcular Kit Ideal" para ver a recomendação e o preço total.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEÇÃO 4: CONTATO E ENCOMENDAS ================= -->
+    <section id="contato" class="secao secao-clara">
+      <div class="container">
+        <div class="cabecalho-secao">
+          <span class="subtitulo-secao">Fale Conosco</span>
+          <h2>Encomendas Especiais e Atendimento</h2>
+          <p>Precisa de um bolo personalizado ou tem alguma dúvida? Envie sua mensagem abaixo.</p>
+        </div>
+
+        <div class="grid-contato">
+          <!-- Informações da padaria -->
+          <div class="info-contato">
+            <h3>Visite a Padaria do Paulão</h3>
+            <ul class="lista-info">
+              <li>
+                <strong>Endereço:</strong>
+                <span>Rua das Flores, 245 — Centro</span>
+              </li>
+              <li>
+                <strong>Horário de Funcionamento:</strong>
+                <span>Segunda a Sábado: 06h às 21h<br>Domingos e Feriados: 06h30 às 19h</span>
+              </li>
+              <li>
+                <strong>Telefone / WhatsApp:</strong>
+                <span>(14) 99999-4567</span>
+              </li>
+              <li>
+                <strong>E-mail:</strong>
+                <span>contato@padariadopaulao.com.br</span>
+              </li>
+            </ul>
+
+            <div class="caixa-dica">
+              <strong>Dica do Paulão:</strong>
+              <p>Encomendas de bolos confeitados devem ser solicitadas com pelo menos 24 horas de antecedência.</p>
+            </div>
+          </div>
+
+          <!-- Formulário com validação em JavaScript -->
+          <form id="form-contato" class="form-contato" novalidate>
+            <div class="grupo-campo">
+              <label for="nome">Seu nome *</label>
+              <input type="text" id="nome" name="nome" placeholder="Ex.: Maria Oliveira" required>
+              <small class="erro-campo" id="erro-nome"></small>
+            </div>
+
+            <div class="linha-dupla">
+              <div class="grupo-campo">
+                <label for="email">E-mail *</label>
+                <input type="email" id="email" name="email" placeholder="maria@email.com" required>
+                <small class="erro-campo" id="erro-email"></small>
+              </div>
+
+              <div class="grupo-campo">
+                <label for="telefone">Telefone / WhatsApp *</label>
+                <input type="tel" id="telefone" name="telefone" placeholder="(14) 99999-0000" required>
+                <small class="erro-campo" id="erro-telefone"></small>
+              </div>
+            </div>
+
+            <div class="grupo-campo">
+              <label for="assunto">Assunto</label>
+              <select id="assunto" name="assunto">
+                <option value="Encomenda de Bolo">Encomenda de Bolo / Doces</option>
+                <option value="Café Corporativo">Orçamento para Empresa</option>
+                <option value="Dúvida sobre Pedido">Dúvida sobre Pedido</option>
+                <option value="Elogio ou Sugestão">Elogio ou Sugestão</option>
+              </select>
+            </div>
+
+            <div class="grupo-campo">
+              <label for="mensagem">Mensagem *</label>
+              <textarea id="mensagem" name="mensagem" rows="4" placeholder="Conte os detalhes do seu pedido ou dúvida..." required></textarea>
+              <small class="erro-campo" id="erro-mensagem"></small>
+            </div>
+
+            <button type="submit" class="btn btn-primario btn-largura-total">
+              Enviar Mensagem
+            </button>
+
+            <div id="feedback-contato" class="feedback-formulario oculto" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= GAVETA DO CARRINHO DE COMPRAS ================= -->
+  <div class="overlay-carrinho oculto" id="overlay-carrinho" aria-hidden="true"></div>
+
+  <aside class="modal-carrinho" id="modal-carrinho" aria-label="Carrinho de compras" aria-hidden="true">
+    <div class="carrinho-topo">
+      <h2>Seu Carrinho</h2>
+      <button type="button" class="btn-fechar" id="btn-fechar-carrinho" aria-label="Fechar carrinho">×</button>
+    </div>
+
+    <!-- Barra de progresso para frete grátis -->
+    <div class="barra-frete">
+      <p id="texto-frete">Adicione R$ 50,00 para ganhar <strong>frete grátis</strong>!</p>
+      <div class="trilha-progresso">
+        <div class="preenchimento-progresso" id="progresso-frete"></div>
+      </div>
+    </div>
+
+    <!-- Lista de itens no carrinho -->
+    <div class="itens-carrinho" id="itens-carrinho"></div>
+
+    <!-- Resumo de valores e finalização -->
+    <div class="carrinho-rodape">
+      <div class="linha-resumo">
+        <span>Subtotal:</span>
+        <strong id="subtotal-carrinho">R$ 0,00</strong>
+      </div>
+      <div class="linha-resumo">
+        <span>Entrega:</span>
+        <strong id="valor-frete">R$ 0,00</strong>
+      </div>
+      <div class="linha-resumo linha-total">
+        <span>Total:</span>
+        <strong id="total-carrinho">R$ 0,00</strong>
+      </div>
+
+      <div id="feedback-pedido" class="feedback-pedido oculto" role="status" aria-live="polite"></div>
+
+      <div class="acoes-carrinho">
+        <button type="button" class="btn btn-primario btn-largura-total" id="btn-finalizar-pedido">
+          Finalizar Pedido
+        </button>
+        <button type="button" class="btn btn-texto" id="btn-limpar-carrinho">
+          Esvaziar carrinho
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Notificação flutuante (Toast) -->
+  <div id="toast-notificacao" class="toast oculto" role="status" aria-live="polite"></div>
+
+  <!-- ================= RODAPÉ ================= -->
+  <footer class="rodape">
+    <div class="container rodape-grid">
+      <div>
+        <strong class="rodape-logo">🥖 Padaria do Paulão</strong>
+        <p>Pães artesanais, bolos caseiros e salgados preparados com carinho todos os dias.</p>
+      </div>
+
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#sobre">Sobre Nós</a></li>
+          <li><a href="#produtos">Loja Virtual</a></li>
+          <li><a href="#simulador">Kit Festa</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Atendimento</h4>
+        <p>Rua das Flores, 245 — Centro</p>
+        <p>Seg a Sáb: 06h às 21h | Dom: 06h30 às 19h</p>
+        <p>Tel: (14) 99999-4567</p>
+      </div>
+    </div>
+
+    <div class="rodape-base">
+      <p>© 2026 Padaria do Paulão. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Importação do arquivo JavaScript externo -->
+  <script src="script.js"></script>
+</body>
+</html>
